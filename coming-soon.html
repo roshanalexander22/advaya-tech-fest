@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advaya — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="logo-loader/logo-loader.css" />
+  <style>
+    :root {
+      /* Advaya Design System (design.md) */
+      --color-oxblood: #6d0302;
+      --color-signal-red: #c8231a;
+      --color-primary-30: #8a1c12;
+      --color-parchment: #f8dfc2;
+      --color-warm-cream: #f1d6b9;
+      --color-warm-ink: #1a1914;
+      --surface: #fef9f0;
+      --on-surface: #1a1914;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 32% 48%, #fffdf8 0%, var(--surface) 58%, #f9efe0 100%);
+      color: var(--on-surface);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Top centered brand lockup */
+    .poster-brand {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1.1rem, 2.8vh, 2rem) 1.5rem 0.5rem;
+      pointer-events: none;
+    }
+
+    .poster-brand__lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(0.85rem, 1.8vw, 1.35rem);
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+      will-change: transform, opacity;
+    }
+
+    .poster-brand__logo {
+      height: clamp(34px, 4.4vw, 48px);
+      width: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .poster-brand__sep {
+      width: 1.5px;
+      height: clamp(22px, 2.8vw, 32px);
+      background: rgba(109, 3, 2, 0.35);
+      border-radius: 1px;
+    }
+
+    .poster-brand__wordmark {
+      height: clamp(24px, 3.1vw, 34px);
+      width: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    body.is-revealed .poster-brand__lockup {
+      animation: brand-in 0.7s 0.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes brand-in {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Main poster stage */
+    .poster {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: clamp(4.5rem, 9vh, 6.25rem) clamp(1.5rem, 6vw, 5.5rem) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    /* Left typographic poster block */
+    .poster__copy {
+      width: fit-content;
+      max-width: 100%;
+      justify-self: center;
+      padding: clamp(2rem, 5vh, 4rem) 0;
+    }
+
+    .poster__headline {
+      font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--color-oxblood);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.06em;
+    }
+
+    .poster__line {
+      display: block;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      will-change: transform, opacity;
+    }
+
+    .poster__line--1 {
+      font-size: clamp(3.3rem, 7.6vw, 7.25rem);
+      letter-spacing: 0.015em;
+    }
+
+    .poster__line--2 {
+      font-size: clamp(2.2rem, 5.05vw, 4.82rem);
+      letter-spacing: 0.01em;
+    }
+
+    .poster__line--3 {
+      font-size: clamp(1.92rem, 4.4vw, 4.18rem);
+      letter-spacing: 0.012em;
+    }
+
+    .poster__rule {
+      width: 100%;
+      height: clamp(2.5px, 0.32vw, 4px);
+      margin: clamp(1.1rem, 2.2vw, 1.85rem) 0 clamp(1rem, 2vw, 1.6rem);
+      background: var(--color-primary-30);
+      transform-origin: left center;
+      transform: scale3d(0, 1, 1);
+      will-change: transform;
+    }
+
+    .poster__coming-soon {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.34em;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(1.65rem, 3.65vw, 3.45rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-warm-ink);
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+    }
+
+    .poster__dots {
+      display: inline-flex;
+      margin-left: -0.22em;
+      letter-spacing: 0.04em;
+    }
+
+    .poster__dots span {
+      opacity: 0.15;
+      will-change: opacity, transform;
+      animation: dot-pulse 1.5s ease-in-out infinite;
+    }
+
+    .poster__dots span:nth-child(1) { animation-delay: 0s; }
+    .poster__dots span:nth-child(2) { animation-delay: 0.25s; }
+    .poster__dots span:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes dot-pulse {
+      0%, 20% {
+        opacity: 0.15;
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(0, -2px, 0);
+      }
+      85%, 100% {
+        opacity: 0.15;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Right hero illustration anchored cleanly to bottom */
+    .poster__visual {
+      align-self: end;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100%;
+      padding-top: clamp(1.5rem, 4vh, 3.5rem);
+    }
+
+    .poster__art {
+      display: block;
+      width: min(100%, 640px);
+      max-height: 85svh;
+      height: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.985);
+      will-change: transform, opacity;
+    }
+
+    /* Entrance animations triggered once the logo loader fades out */
+    body.is-revealed .poster__line--1 {
+      animation: rise-in 0.72s 0.04s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.is-revealed .poster__line--2 {
+      animation: rise-in 0.72s 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.is-revealed .poster__line--3 {
+      animation: rise-in 0.72s 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.is-revealed .poster__rule {
+      animation: rule-draw 0.62s 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.is-revealed .poster__coming-soon {
+      animation: rise-in 0.72s 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.is-revealed .poster__art {
+      animation: art-in 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rise-in {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes rule-draw {
+      to {
+        transform: scale3d(1, 1, 1);
+      }
+    }
+
+    @keyframes art-in {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* Responsive stack for tablets & phones */
+    @media (max-width: 900px) {
+      .poster-brand {
+        position: relative;
+        padding: 1.25rem 1.25rem 0.25rem;
+      }
+
+      .poster {
+        min-height: calc(100svh - 64px);
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        padding-top: clamp(1.25rem, 3.5vh, 2.25rem);
+        gap: 1.5rem;
+      }
+
+      .poster__copy {
+        padding: 0;
+      }
+
+      .poster__line--1 {
+        font-size: clamp(2.9rem, 13vw, 5.2rem);
+      }
+
+      .poster__line--2 {
+        font-size: clamp(1.95rem, 8.6vw, 3.45rem);
+      }
+
+      .poster__line--3 {
+        font-size: clamp(1.7rem, 7.5vw, 3rem);
+      }
+
+      .poster__coming-soon {
+        font-size: clamp(1.45rem, 6.3vw, 2.5rem);
+      }
+
+      .poster__visual {
+        padding-top: 0;
+      }
+
+      .poster__art {
+        width: min(92vw, 480px);
+        max-height: 56svh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .poster-brand__lockup,
+      .poster__line,
+      .poster__rule,
+      .poster__coming-soon,
+      .poster__dots span,
+      .poster__art {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <advaya-logo-loader plays="2"></advaya-logo-loader>
+
+  <header class="poster-brand" aria-label="Advaya Dheeravam">
+    <div class="poster-brand__lockup">
+      <img
+        class="poster-brand__logo"
+        src="assets/advaya-logo.png"
+        alt="Advaya Logo"
+      />
+      <span class="poster-brand__sep" aria-hidden="true"></span>
+      <img
+        class="poster-brand__wordmark"
+        src="assets/dheeravam-wordmark.png"
+        alt="ധീരവം"
+      />
+    </div>
+  </header>
+
+  <main class="poster" aria-label="Advaya Coming Soon">
+    <section class="poster__copy">
+      <h1 class="poster__headline">
+        <span class="poster__line poster__line--1">NAAN LATE</span>
+        <span class="poster__line poster__line--2">AAH VANTHALUM</span>
+        <span class="poster__line poster__line--3">LATEST AA VARUVEN</span>
+      </h1>
+
+      <div class="poster__rule" aria-hidden="true"></div>
+
+      <p class="poster__coming-soon">
+        <span>COMING</span>
+        <span>SOON</span>
+        <span class="poster__dots" aria-hidden="true">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+      </p>
+    </section>
+
+    <figure class="poster__visual">
+      <img
+        class="poster__art"
+        src="assets/hero-illustration.png"
+        alt="Thalaivar seated on throne pointing forward"
+      />
+    </figure>
+  </main>
+
+  <script src="logo-loader/logo-loader.js"></script>
+  <script>
+    const revealPoster = () => {
+      requestAnimationFrame(() => document.body.classList.add("is-revealed"));
+    };
+
+    document.addEventListener(
+      "logo-loader:hidden",
+      () => setTimeout(revealPoster, 220),
+      { once: true }
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealPoster();
+    }
+  </script>
+</body>
+</html>

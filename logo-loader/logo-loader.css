@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Animated Isometric Logo Loading Screen Component
+   GPU-composited styles (no animated filters or layout thrashing).
+   ========================================================================== */
+
+.logo-loader {
+  --ll-bg: #14130f;
+  --ll-stroke: #fef9f0;
+  --ll-fade-duration: 0.65s;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #241412 0%, var(--ll-bg) 64%);
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: opacity, transform;
+  transition:
+    opacity var(--ll-fade-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--ll-fade-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility var(--ll-fade-duration) cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.logo-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, 0) scale(1.03);
+  pointer-events: none;
+}
+
+/* Soft ambient halo using pure radial gradient (no expensive CSS blur filter) */
+.logo-loader__halo {
+  position: absolute;
+  width: clamp(22rem, 52vw, 38rem);
+  height: clamp(22rem, 52vw, 38rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 35, 26, 0.2) 0%,
+    rgba(109, 3, 2, 0.1) 34%,
+    rgba(109, 3, 2, 0) 70%
+  );
+  opacity: 0.7;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.logo-loader__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.logo-loader__svg {
+  width: clamp(140px, 24vw, 210px);
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.ll-path {
+  fill: none;
+  stroke: var(--ll-stroke);
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Scroll lock while loader is active */
+body.logo-loader-lock {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader {
+    transition: none;
+  }
+}

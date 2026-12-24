@@ -1,0 +1,6 @@
+# Agent instructions (local only)
+AGENTS.md
+
+# OS generated files
+.DS_Store
+Thumbs.db
