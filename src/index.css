@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #070405;
+    color: #f4ead5;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #070405;
+    color: #f4ead5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00e5ee;
+    outline-offset: 2px;
+  }
+}
+
+/* Cinematic subtle film grain overlay across the dark canvas */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Arcane technical coordinate grid */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 234, 213, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 234, 213, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Halftone echo from the official ADVAYA print poster */
+.halftone-arcane {
+  background-image: radial-gradient(rgba(244, 234, 213, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Mouse-tracked spotlight glass card (Aceternity / Magic UI / Tathva feel) */
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 11, 13, 0.58) 0%, rgba(9, 5, 6, 0.72) 100%);
+  border: 1px solid rgba(244, 234, 213, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: border-color 260ms ease, transform 260ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 260ms ease;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-color, rgba(0, 229, 238, 0.14)),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: var(--spot-border, rgba(0, 229, 238, 0.48));
+}
+
+/* Glowing metallic-parchment shimmer headline */
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f4ead5 15%,
+    #ffffff 35%,
+    #7ff6fb 50%,
+    #ff9c9c 65%,
+    #f4ead5 85%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Giant outlined background watermark text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 234, 213, 0.12);
+}
+
+.text-outline-crimson {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(220, 38, 38, 0.35);
+}
+
+/* Glowing cyber-arcane corner brackets */
+.corner-brackets {
+  position: relative;
+}
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, #00e5ee 2px, transparent 2px) 0 0,
+    linear-gradient(to bottom, #00e5ee 2px, transparent 2px) 0 0,
+    linear-gradient(to left, #dc2626 2px, transparent 2px) 100% 0,
+    linear-gradient(to bottom, #dc2626 2px, transparent 2px) 100% 0,
+    linear-gradient(to right, #dc2626 2px, transparent 2px) 0 100%,
+    linear-gradient(to top, #dc2626 2px, transparent 2px) 0 100%,
+    linear-gradient(to left, #00e5ee 2px, transparent 2px) 100% 100%,
+    linear-gradient(to top, #00e5ee 2px, transparent 2px) 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  opacity: 0.72;
+}
+
+/* Marquee pause on hover */
+.marquee-track:hover .animate-marquee,
+.marquee-track:hover .animate-marquee-rev {
+  animation-play-state: paused;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070405;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6b0f0e 0%, #008b94 100%);
+  border-radius: 99px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Continuous looping cinematic camera motion (Ken Burns drone drift) */
+@keyframes ken-burns-slow {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes ken-burns-pan {
+  0% {
+    transform: scale(1.08) translate3d(-1.8%, 0.6%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.8%, 0.6%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ken-burns-pan {
+  animation: ken-burns-pan 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Techfest IIT Bombay style subtle chamfered top deck */
+.chamfer-nav {
+  clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-rev,
+  .animate-slow-spin,
+  .animate-slow-spin-rev,
+  .animate-shimmer,
+  .animate-pulse-ring,
+  .animate-ken-burns,
+  .animate-ken-burns-pan {
+    animation: none !important;
+  }
+}
